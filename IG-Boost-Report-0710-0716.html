@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZERO Markets IG BOOST 复盘报告 | 7月10日–7月16日</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  * { font-family: 'Inter', system-ui, sans-serif; box-sizing: border-box; }
+  body { background: #0B1118; }
+
+  /* Animated gradient border */
+  .glow-border {
+    position: relative;
+    background: #151E26;
+    border-radius: 16px;
+  }
+  .glow-border::before {
+    content: '';
+    position: absolute; inset: -1px;
+    border-radius: 17px;
+    background: linear-gradient(135deg, #00B955 0%, #003d1c 50%, #00B955 100%);
+    background-size: 200% 200%;
+    animation: borderRotate 4s linear infinite;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .glow-border:hover::before { opacity: 1; }
+  @keyframes borderRotate {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* KPI card */
+  .kpi-card {
+    background: #151E26;
+    border: 1px solid #1e2d3d;
+    border-radius: 16px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .kpi-card:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 0 30px rgba(0,185,85,0.18);
+    border-color: #00B955;
+  }
+
+  /* Glass card */
+  .glass {
+    background: rgba(21, 30, 38, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    transition: box-shadow 0.3s, border-color 0.3s;
+  }
+  .glass:hover { border-color: rgba(0,185,85,0.3); box-shadow: 0 8px 40px rgba(0,185,85,0.08); }
+
+  /* Bar chart bar */
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px 4px 0 0;
+    transition: filter 0.25s;
+  }
+  .bar-wrap:hover .bar-fill { filter: brightness(1.25) drop-shadow(0 0 8px #00B955); }
+
+  /* Post row */
+  .post-row {
+    transition: background 0.2s, transform 0.2s;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .post-row:last-child { border-bottom: none; }
+  .post-row:hover { background: rgba(0,185,85,0.06); transform: translateX(4px); }
+
+  /* Strategy card */
+  .strategy-card {
+    background: #151E26;
+    border: 1px solid #1e2d3d;
+    border-radius: 14px;
+    transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+  }
+  .strategy-card:hover {
+    border-color: #00B955;
+    box-shadow: 0 0 24px rgba(0,185,85,0.14);
+    transform: translateY(-3px);
+  }
+
+  /* Tooltip */
+  .tooltip { position: relative; }
+  .tooltip .tip {
+    visibility: hidden; opacity: 0;
+    position: absolute; bottom: 110%; left: 50%; transform: translateX(-50%);
+    background: #00B955; color: #fff; font-size: 11px; font-weight: 600;
+    padding: 4px 10px; border-radius: 8px; white-space: nowrap;
+    transition: opacity 0.2s;
+    pointer-events: none;
+    z-index: 10;
+  }
+  .tooltip:hover .tip { visibility: visible; opacity: 1; }
+
+  /* Progress bar animated */
+  .progress-track { background: #1e2d3d; border-radius: 999px; overflow: hidden; }
+  .progress-fill {
+    height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, #00B955, #00e067);
+    transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* Number counter animation */
+  .counter { display: inline-block; }
+
+  /* Tag */
+  .tag-reel { background: rgba(0,185,85,0.15); color: #00B955; border: 1px solid rgba(0,185,85,0.3); }
+  .tag-post  { background: rgba(156,163,175,0.1); color: #9CA3AF; border: 1px solid rgba(156,163,175,0.2); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #0B1118; }
+  ::-webkit-scrollbar-thumb { background: #1e2d3d; border-radius: 3px; }
+</style>
+</head>
+<body class="text-white min-h-screen">
+
+<!-- ═══════════════════════════════════
+     HERO HEADER
+═══════════════════════════════════ -->
+<div class="relative overflow-hidden border-b border-white/5" style="background: linear-gradient(180deg, #0d1920 0%, #0B1118 100%)">
+  <!-- Grid texture -->
+  <div class="absolute inset-0 opacity-5" style="background-image: linear-gradient(#00B955 1px, transparent 1px), linear-gradient(90deg, #00B955 1px, transparent 1px); background-size: 40px 40px;"></div>
+  <!-- Glow blob -->
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-32 rounded-full blur-3xl opacity-20" style="background: #00B955;"></div>
+
+  <div class="max-w-5xl mx-auto px-6 py-14 relative z-10">
+    <div class="flex items-center gap-3 mb-5">
+      <div class="flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold tracking-widest" style="background: rgba(0,185,85,0.12); color: #00B955; border: 1px solid rgba(0,185,85,0.25);">
+        <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span>
+        SOCIAL MEDIA PERFORMANCE REVIEW
+      </div>
+      <span class="text-xs text-gray-500">Jul 10 – Jul 16, 2026</span>
+    </div>
+    <h1 class="text-4xl md:text-5xl font-black leading-tight mb-3">
+      <span class="text-white">ZERO Markets</span><br>
+      <span style="background: linear-gradient(90deg, #00B955, #00e067); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">IG BOOST 复盘报告</span>
+    </h1>
+    <p class="text-gray-400 text-base max-w-2xl">覆盖 5 条投放素材 · Instagram Reels & Posts · 全维度数据解析与增长策略建议</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     KPI CARDS
+═══════════════════════════════════ -->
+<div class="max-w-5xl mx-auto px-6 py-10">
+  <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-12">
+
+    <div class="kpi-card p-5 col-span-1">
+      <div class="text-xs text-gray-500 font-medium mb-2 tracking-wide">投放素材数</div>
+      <div class="text-3xl font-black text-white mb-1">5</div>
+      <div class="text-xs" style="color: #00B955;">条内容</div>
+      <div class="mt-3 flex gap-1">
+        <span class="tag-reel text-xs px-2 py-0.5 rounded-full font-medium">Reel ×4</span>
+        <span class="tag-post text-xs px-2 py-0.5 rounded-full font-medium">Post ×1</span>
+      </div>
+    </div>
+
+    <div class="kpi-card p-5 col-span-1">
+      <div class="text-xs text-gray-500 font-medium mb-2 tracking-wide">总花费</div>
+      <div class="text-3xl font-black text-white mb-1">$404<span class="text-xl">.47</span></div>
+      <div class="text-xs" style="color: #00B955;">USD</div>
+      <div class="mt-3 progress-track h-1"><div class="progress-fill" style="width:81%"></div></div>
+    </div>
+
+    <div class="kpi-card p-5 col-span-1">
+      <div class="text-xs text-gray-500 font-medium mb-2 tracking-wide">总涨粉数</div>
+      <div class="text-3xl font-black mb-1" style="color: #00B955;">1,902</div>
+      <div class="text-xs text-gray-400">Followers</div>
+      <div class="mt-3 flex items-center gap-1.5">
+        <svg class="w-3 h-3" style="color:#00B955" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.707l-3-3a1 1 0 00-1.414 0l-3 3a1 1 0 001.414 1.414L9 9.414V13a1 1 0 102 0V9.414l1.293 1.293a1 1 0 001.414-1.414z" clip-rule="evenodd"/></svg>
+        <span class="text-xs" style="color:#00B955">全周期新增</span>
+      </div>
+    </div>
+
+    <div class="kpi-card p-5 col-span-1">
+      <div class="text-xs text-gray-500 font-medium mb-2 tracking-wide">总曝光量</div>
+      <div class="text-3xl font-black text-white mb-1">1.99<span class="text-xl">M</span></div>
+      <div class="text-xs text-gray-400">Impressions</div>
+      <div class="mt-3 progress-track h-1"><div class="progress-fill" style="width:67%"></div></div>
+    </div>
+
+    <div class="kpi-card p-5 col-span-2 md:col-span-1" style="background: linear-gradient(135deg, #0d2018 0%, #151E26 100%); border-color: rgba(0,185,85,0.3);">
+      <div class="text-xs font-medium mb-2 tracking-wide" style="color:rgba(0,185,85,0.7)">平均涨粉成本</div>
+      <div class="text-3xl font-black mb-1" style="color: #00B955;">$0.213</div>
+      <div class="text-xs" style="color: rgba(0,185,85,0.6)">/ 粉丝</div>
+      <div class="mt-3 flex items-center gap-1">
+        <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background:#00B955"></span>
+        <span class="text-xs" style="color: rgba(0,185,85,0.7)">行业健康区间</span>
+      </div>
+    </div>
+
+  </div>
+
+<!-- ═══════════════════════════════════
+     SECTION LABEL
+═══════════════════════════════════ -->
+<div class="flex items-center gap-3 mb-6">
+  <div class="w-1 h-5 rounded-full" style="background:#00B955"></div>
+  <h2 class="text-sm font-bold tracking-widest text-gray-400 uppercase">纵向分析 · Reel vs Post</h2>
+</div>
+
+<!-- ═══════════════════════════════════
+     REEL vs POST COMPARISON
+═══════════════════════════════════ -->
+<div class="grid md:grid-cols-2 gap-5 mb-5">
+
+  <!-- Reel Card -->
+  <div class="glass p-7 relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-40 h-40 rounded-full blur-3xl opacity-10" style="background:#00B955; transform: translate(30%,-30%)"></div>
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <div class="tag-reel text-xs px-3 py-1 rounded-full font-bold inline-block mb-2">● REEL</div>
+        <div class="text-white font-bold text-lg">视频 Reels</div>
+        <div class="text-gray-500 text-xs mt-0.5">共 4 条投放 · 视频留存型</div>
+      </div>
+      <div class="text-right">
+        <div class="text-2xl font-black" style="color:#00B955">$376.41</div>
+        <div class="text-xs text-gray-500">总花费</div>
+      </div>
+    </div>
+    <div class="space-y-4">
+      <div>
+        <div class="flex justify-between text-xs mb-1.5">
+          <span class="text-gray-400">总涨粉</span>
+          <span class="text-white font-bold">1,827 人</span>
+        </div>
+        <div class="progress-track h-2"><div class="progress-fill" style="width:96%"></div></div>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs mb-1.5">
+          <span class="text-gray-400">平均涨粉成本</span>
+          <span class="font-bold" style="color:#00B955">$0.206 / 粉</span>
+        </div>
+        <div class="progress-track h-2"><div class="progress-fill" style="width:55%"></div></div>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs mb-1.5">
+          <span class="text-gray-400">平均 ThruPlay 成本</span>
+          <span class="text-white font-bold">$0.036</span>
+        </div>
+        <div class="progress-track h-2"><div class="progress-fill" style="width:72%"></div></div>
+      </div>
+    </div>
+    <div class="mt-5 p-3 rounded-xl text-xs" style="background: rgba(0,185,85,0.08); color: rgba(0,185,85,0.9);">
+      ✓ 涨粉成本比 Post 低出 <strong>45%</strong>，视频留存优势明显
+    </div>
+  </div>
+
+  <!-- Post Card -->
+  <div class="glass p-7 relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-40 h-40 rounded-full blur-3xl opacity-5" style="background:#9CA3AF; transform: translate(30%,-30%)"></div>
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <div class="tag-post text-xs px-3 py-1 rounded-full font-bold inline-block mb-2">■ POST</div>
+        <div class="text-white font-bold text-lg">静态 Posts</div>
+        <div class="text-gray-500 text-xs mt-0.5">共 1 条投放 · 曝光导向型</div>
+      </div>
+      <div class="text-right">
+        <div class="text-2xl font-black text-gray-300">$28.06</div>
+        <div class="text-xs text-gray-500">总花费</div>
+      </div>
+    </div>
+    <div class="space-y-4">
+      <div>
+        <div class="flex justify-between text-xs mb-1.5">
+          <span class="text-gray-400">总涨粉</span>
+          <span class="text-white font-bold">75 人</span>
+        </div>
+        <div class="progress-track h-2"><div class="progress-fill" style="width:4%; background: linear-gradient(90deg,#9CA3AF,#6B7280)"></div></div>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs mb-1.5">
+          <span class="text-gray-400">平均涨粉成本</span>
+          <span class="text-red-400 font-bold">$0.374 / 粉</span>
+        </div>
+        <div class="progress-track h-2"><div class="progress-fill" style="width:100%; background: linear-gradient(90deg,#ef4444,#dc2626)"></div></div>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs mb-1.5">
+          <span class="text-gray-400">CPM 曝光成本</span>
+          <span class="text-white font-bold">$0.08 <span class="text-green-400">↓低</span></span>
+        </div>
+        <div class="progress-track h-2"><div class="progress-fill" style="width:20%; background: linear-gradient(90deg,#00B955,#009944)"></div></div>
+      </div>
+    </div>
+    <div class="mt-5 p-3 rounded-xl text-xs" style="background: rgba(239,68,68,0.08); color: rgba(239,68,68,0.85);">
+      ⚠ CPM 极低但涨粉效率差，仅适合纯曝光导向场景
+    </div>
+  </div>
+
+</div>
+
+<!-- Cost per Follower Visual Comparison -->
+<div class="glass p-6 mb-12">
+  <div class="text-sm font-bold text-gray-300 mb-4">涨粉成本对比（Cost per Follower）</div>
+  <div class="flex items-end gap-6">
+    <div class="flex-1">
+      <div class="flex justify-between text-xs text-gray-500 mb-2">
+        <span>Reel</span><span style="color:#00B955" class="font-bold">$0.206</span>
+      </div>
+      <div class="progress-track h-4 rounded-lg">
+        <div class="progress-fill rounded-lg" style="width:55%"></div>
+      </div>
+    </div>
+    <div class="flex items-center justify-center w-10 text-gray-600 font-bold text-xs">VS</div>
+    <div class="flex-1">
+      <div class="flex justify-between text-xs text-gray-500 mb-2">
+        <span>Post</span><span class="text-red-400 font-bold">$0.374</span>
+      </div>
+      <div class="progress-track h-4 rounded-lg">
+        <div class="progress-fill rounded-lg" style="width:100%; background: linear-gradient(90deg,#ef4444,#b91c1c)"></div>
+      </div>
+    </div>
+  </div>
+  <div class="mt-4 flex items-center gap-2 text-xs text-gray-500">
+    <span class="w-3 h-3 rounded-full inline-block" style="background:#00B955"></span>Reel 的涨粉成本比 Post 低
+    <span class="font-bold text-white">$0.168</span>（节省 <span class="font-bold" style="color:#00B955">44.9%</span>）
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     HORIZONTAL — POST PERFORMANCE
+═══════════════════════════════════ -->
+<div class="flex items-center gap-3 mb-6">
+  <div class="w-1 h-5 rounded-full" style="background:#00B955"></div>
+  <h2 class="text-sm font-bold tracking-widest text-gray-400 uppercase">横向分析 · 单品表现对比</h2>
+</div>
+
+<!-- Bar Chart: Impressions -->
+<div class="glass p-7 mb-5">
+  <div class="flex items-center justify-between mb-8">
+    <div class="text-sm font-bold text-white">曝光量排行（Impressions）</div>
+    <div class="text-xs text-gray-500">单位：万次</div>
+  </div>
+  <div class="flex items-end gap-3" style="height:200px">
+
+    <!-- Quick Profits -->
+    <div class="flex-1 flex flex-col items-center gap-2 bar-wrap tooltip">
+      <span class="tip">511,257 次曝光</span>
+      <div class="w-full flex justify-center">
+        <div class="bar-fill w-5/6" style="height:160px; background: linear-gradient(180deg, #00B955 0%, #007a37 100%);"></div>
+      </div>
+      <div class="text-center">
+        <div class="text-xs font-bold" style="color:#00B955">51.1万</div>
+        <div class="text-gray-500 text-xs mt-0.5 leading-tight">Quick<br>Profits</div>
+      </div>
+    </div>
+
+    <!-- Timing Changes -->
+    <div class="flex-1 flex flex-col items-center gap-2 bar-wrap tooltip">
+      <span class="tip">447,391 次曝光</span>
+      <div class="w-full flex justify-center">
+        <div class="bar-fill w-5/6" style="height:140px; background: linear-gradient(180deg, #00B955 0%, #007a37 100%);"></div>
+      </div>
+      <div class="text-center">
+        <div class="text-xs font-bold text-white">44.7万</div>
+        <div class="text-gray-500 text-xs mt-0.5 leading-tight">Timing<br>Changes</div>
+      </div>
+    </div>
+
+    <!-- The chart fail'you? -->
+    <div class="flex-1 flex flex-col items-center gap-2 bar-wrap tooltip">
+      <span class="tip">382,545 次曝光</span>
+      <div class="w-full flex justify-center">
+        <div class="bar-fill w-5/6" style="height:120px; background: linear-gradient(180deg, #00B955 0%, #007a37 100%);"></div>
+      </div>
+      <div class="text-center">
+        <div class="text-xs font-bold text-white">38.3万</div>
+        <div class="text-gray-500 text-xs mt-0.5 leading-tight">Chart<br>Fail'you?</div>
+      </div>
+    </div>
+
+    <!-- Not all risk (Post) -->
+    <div class="flex-1 flex flex-col items-center gap-2 bar-wrap tooltip">
+      <span class="tip">349,537 次曝光</span>
+      <div class="w-full flex justify-center">
+        <div class="bar-fill w-5/6" style="height:110px; background: linear-gradient(180deg, #4B5563 0%, #374151 100%);"></div>
+      </div>
+      <div class="text-center">
+        <div class="text-xs font-bold text-gray-300">34.9万</div>
+        <div class="text-gray-500 text-xs mt-0.5 leading-tight">Not all<br>risk</div>
+      </div>
+    </div>
+
+    <!-- Extra income -->
+    <div class="flex-1 flex flex-col items-center gap-2 bar-wrap tooltip">
+      <span class="tip">309,198 次曝光</span>
+      <div class="w-full flex justify-center">
+        <div class="bar-fill w-5/6" style="height:97px; background: linear-gradient(180deg, #00B955 0%, #007a37 100%);"></div>
+      </div>
+      <div class="text-center">
+        <div class="text-xs font-bold text-white">30.9万</div>
+        <div class="text-gray-500 text-xs mt-0.5 leading-tight">Extra<br>Income</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Full Post Table -->
+<div class="glass overflow-hidden mb-12">
+  <div class="px-6 py-4 border-b border-white/5">
+    <div class="text-sm font-bold text-white">完整投放数据明细</div>
+    <div class="text-xs text-gray-500 mt-0.5">点击行查看详情 · Hover 高亮</div>
+  </div>
+
+  <!-- Header -->
+  <div class="grid text-xs font-semibold text-gray-500 px-6 py-3 border-b border-white/5 tracking-wide" style="grid-template-columns: 2fr 0.7fr 0.7fr 0.7fr 0.7fr 0.7fr 0.7fr;">
+    <div>素材</div>
+    <div class="text-right">花费</div>
+    <div class="text-right">涨粉</div>
+    <div class="text-right">粉丝成本</div>
+    <div class="text-right">曝光</div>
+    <div class="text-right">CPM</div>
+    <div class="text-right">状态</div>
+  </div>
+
+  <!-- Row 1: Quick Profits -->
+  <div class="post-row grid items-center px-6 py-4 cursor-pointer" style="grid-template-columns: 2fr 0.7fr 0.7fr 0.7fr 0.7fr 0.7fr 0.7fr;" onclick="toggleDetail('d1')">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm" style="background: rgba(0,185,85,0.15);">🎬</div>
+      <div>
+        <div class="text-white text-xs font-semibold">Quick Profits</div>
+        <div class="text-gray-500 text-xs">Reel · Global_Instagram</div>
+      </div>
+    </div>
+    <div class="text-right text-xs text-white font-medium">$102.54</div>
+    <div class="text-right text-xs font-bold" style="color:#00B955">506</div>
+    <div class="text-right text-xs text-white">$0.203</div>
+    <div class="text-right text-xs text-gray-300">511K</div>
+    <div class="text-right text-xs text-gray-300">$0.201</div>
+    <div class="text-right"><span class="text-xs px-2 py-0.5 rounded-full font-medium" style="background:rgba(156,163,175,0.1); color:#9CA3AF">结束</span></div>
+  </div>
+  <div id="d1" class="hidden px-6 py-4 border-t border-white/5 text-xs" style="background:rgba(0,185,85,0.04)">
+    <div class="grid grid-cols-4 gap-4 text-gray-400">
+      <div><span class="text-gray-600 block mb-0.5">触达 Reach</span><span class="text-white font-medium">308,613</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Video Plays</span><span class="text-white font-medium">486,254</span></div>
+      <div><span class="text-gray-600 block mb-0.5">ThruPlays</span><span class="text-white font-medium">3,878</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Avg Play Time</span><span class="text-white font-medium">1.2 秒</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Play 25%</span><span class="text-white font-medium">4,678</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Play 50%</span><span class="text-white font-medium">1,844</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Play 75%</span><span class="text-white font-medium">1,203</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Play 95%</span><span class="text-white font-medium">972</span></div>
+      <div><span class="text-gray-600 block mb-0.5">CPC</span><span class="text-white font-medium">$0.0272</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Cost/ThruPlay</span><span class="text-white font-medium">$0.0264</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Link Clicks</span><span class="text-white font-medium">3,774</span></div>
+      <div><span class="text-gray-600 block mb-0.5">CTR</span><span class="text-white font-medium">0.74%</span></div>
+    </div>
+  </div>
+
+  <!-- Row 2: Timing Changes -->
+  <div class="post-row grid items-center px-6 py-4 cursor-pointer" style="grid-template-columns: 2fr 0.7fr 0.7fr 0.7fr 0.7fr 0.7fr 0.7fr;" onclick="toggleDetail('d2')">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm" style="background: rgba(0,185,85,0.15);">🎬</div>
+      <div>
+        <div class="text-white text-xs font-semibold">Timing Changes everything</div>
+        <div class="text-gray-500 text-xs">Reel · Instagram</div>
+      </div>
+    </div>
+    <div class="text-right text-xs text-white font-medium">$92.05</div>
+    <div class="text-right text-xs font-bold" style="color:#00B955">457</div>
+    <div class="text-right text-xs text-white">$0.201</div>
+    <div class="text-right text-xs text-gray-300">447K</div>
+    <div class="text-right text-xs text-gray-300">$0.206</div>
+    <div class="text-right"><span class="text-xs px-2 py-0.5 rounded-full font-medium tag-reel">进行中</span></div>
+  </div>
+  <div id="d2" class="hidden px-6 py-4 border-t border-white/5 text-xs" style="background:rgba(0,185,85,0.04)">
+    <div class="grid grid-cols-4 gap-4 text-gray-400">
+      <div><span class="text-gray-600 block mb-0.5">触达 Reach</span><span class="text-white font-medium">278,387</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Video Plays</span><span class="text-white font-medium">423,325</span></div>
+      <div><span class="text-gray-600 block mb-0.5">ThruPlays</span><span class="text-white font-medium">3,355</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Avg Play Time</span><span class="text-white font-medium">1.0 秒</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Play 25%</span><span class="text-white font-medium">4,550</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Play 50%</span><span class="text-white font-medium">1,966</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Play 75%</span><span class="text-white font-medium">1,371</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Play 95%</span><span class="text-white font-medium">902</span></div>
+      <div><span class="text-gray-600 block mb-0.5">CPC</span><span class="text-white font-medium">$0.0317</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Cost/ThruPlay</span><span class="text-white font-medium">$0.0274</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Link Clicks</span><span class="text-white font-medium">2,906</span></div>
+      <div><span class="text-gray-600 block mb-0.5">CTR</span><span class="text-white font-medium">0.65%</span></div>
+    </div>
+  </div>
+
+  <!-- Row 3: Chart fail'you -->
+  <div class="post-row grid items-center px-6 py-4 cursor-pointer" style="grid-template-columns: 2fr 0.7fr 0.7fr 0.7fr 0.7fr 0.7fr 0.7fr;" onclick="toggleDetail('d3')">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm" style="background: rgba(0,185,85,0.15);">🎬</div>
+      <div>
+        <div class="text-white text-xs font-semibold">The chart fail'you?</div>
+        <div class="text-gray-500 text-xs">Reel · Instagram</div>
+      </div>
+    </div>
+    <div class="text-right text-xs text-white font-medium">$92.30</div>
+    <div class="text-right text-xs font-bold" style="color:#00B955">407</div>
+    <div class="text-right text-xs text-white">$0.227</div>
+    <div class="text-right text-xs text-gray-300">383K</div>
+    <div class="text-right text-xs text-gray-300">$0.241</div>
+    <div class="text-right"><span class="text-xs px-2 py-0.5 rounded-full font-medium tag-reel">进行中</span></div>
+  </div>
+  <div id="d3" class="hidden px-6 py-4 border-t border-white/5 text-xs" style="background:rgba(0,185,85,0.04)">
+    <div class="grid grid-cols-4 gap-4 text-gray-400">
+      <div><span class="text-gray-600 block mb-0.5">触达 Reach</span><span class="text-white font-medium">249,829</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Video Plays</span><span class="text-white font-medium">359,025</span></div>
+      <div><span class="text-gray-600 block mb-0.5">ThruPlays</span><span class="text-white font-medium">3,308</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Avg Play Time</span><span class="text-white font-medium">1.14 秒</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Play 25%</span><span class="text-white font-medium">4,101</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Play 50%</span><span class="text-white font-medium">1,749</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Play 75%</span><span class="text-white font-medium">1,179</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Play 95%</span><span class="text-white font-medium">863</span></div>
+      <div><span class="text-gray-600 block mb-0.5">CPC</span><span class="text-white font-medium">$0.0308</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Cost/ThruPlay</span><span class="text-white font-medium">$0.0328</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Link Clicks</span><span class="text-white font-medium">2,992</span></div>
+      <div><span class="text-gray-600 block mb-0.5">CTR</span><span class="text-white font-medium">0.78%</span></div>
+    </div>
+  </div>
+
+  <!-- Row 4: Not all risk (Post) -->
+  <div class="post-row grid items-center px-6 py-4 cursor-pointer" style="grid-template-columns: 2fr 0.7fr 0.7fr 0.7fr 0.7fr 0.7fr 0.7fr;" onclick="toggleDetail('d4')">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm" style="background: rgba(107,114,128,0.15);">📷</div>
+      <div>
+        <div class="text-gray-300 text-xs font-semibold">Not all risk is the same</div>
+        <div class="text-gray-500 text-xs">Post · Instagram · 静态图片</div>
+      </div>
+    </div>
+    <div class="text-right text-xs text-gray-300 font-medium">$28.06</div>
+    <div class="text-right text-xs text-gray-400 font-bold">75</div>
+    <div class="text-right text-xs text-red-400">$0.374</div>
+    <div class="text-right text-xs text-gray-300">350K</div>
+    <div class="text-right text-xs text-gray-300">$0.080</div>
+    <div class="text-right"><span class="text-xs px-2 py-0.5 rounded-full font-medium" style="background:rgba(156,163,175,0.1); color:#9CA3AF">结束</span></div>
+  </div>
+  <div id="d4" class="hidden px-6 py-4 border-t border-white/5 text-xs" style="background:rgba(239,68,68,0.03)">
+    <div class="grid grid-cols-4 gap-4 text-gray-400">
+      <div><span class="text-gray-600 block mb-0.5">触达 Reach</span><span class="text-white font-medium">234,616</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Video Plays</span><span class="text-gray-500 font-medium">—</span></div>
+      <div><span class="text-gray-600 block mb-0.5">ThruPlays</span><span class="text-gray-500 font-medium">—</span></div>
+      <div><span class="text-gray-600 block mb-0.5">图片无视频数据</span><span class="text-gray-500 font-medium">N/A</span></div>
+      <div><span class="text-gray-600 block mb-0.5">CPC</span><span class="text-white font-medium">$0.00903</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Link Clicks</span><span class="text-white font-medium">3,109</span></div>
+      <div><span class="text-gray-600 block mb-0.5">CTR</span><span class="text-white font-medium">0.89%</span></div>
+      <div><span class="text-gray-600 block mb-0.5">涨粉成本</span><span class="text-red-400 font-medium">$0.374 ⚠</span></div>
+    </div>
+  </div>
+
+  <!-- Row 5: Extra income -->
+  <div class="post-row grid items-center px-6 py-4 cursor-pointer" style="grid-template-columns: 2fr 0.7fr 0.7fr 0.7fr 0.7fr 0.7fr 0.7fr;" onclick="toggleDetail('d5')">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm" style="background: rgba(0,185,85,0.15);">⭐</div>
+      <div>
+        <div class="text-white text-xs font-semibold">Extra income</div>
+        <div class="text-gray-500 text-xs">Reel · Instagram · 🏆 最高效</div>
+      </div>
+    </div>
+    <div class="text-right text-xs text-white font-medium">$89.52</div>
+    <div class="text-right text-xs font-black" style="color:#00B955">457</div>
+    <div class="text-right text-xs font-bold" style="color:#00B955">$0.196</div>
+    <div class="text-right text-xs text-gray-300">309K</div>
+    <div class="text-right text-xs text-gray-300">$0.290</div>
+    <div class="text-right"><span class="text-xs px-2 py-0.5 rounded-full font-medium tag-reel">进行中</span></div>
+  </div>
+  <div id="d5" class="hidden px-6 py-4 border-t border-white/5 text-xs" style="background:rgba(0,185,85,0.04)">
+    <div class="grid grid-cols-4 gap-4 text-gray-400">
+      <div><span class="text-gray-600 block mb-0.5">触达 Reach</span><span class="text-white font-medium">206,312</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Video Plays</span><span class="text-white font-medium">290,948</span></div>
+      <div><span class="text-gray-600 block mb-0.5">ThruPlays</span><span class="text-white font-medium">2,495</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Avg Play Time</span><span class="text-white font-medium">1.0 秒</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Play 25%</span><span class="text-white font-medium">1,697</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Play 50%</span><span class="text-white font-medium">734</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Play 75%</span><span class="text-white font-medium">524</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Play 95%</span><span class="text-white font-medium">421</span></div>
+      <div><span class="text-gray-600 block mb-0.5">CPC</span><span class="text-white font-medium">$0.0330</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Cost/ThruPlay</span><span class="text-white font-medium">$0.0489</span></div>
+      <div><span class="text-gray-600 block mb-0.5">Link Clicks</span><span class="text-white font-medium">2,713</span></div>
+      <div><span class="text-gray-600 block mb-0.5">CTR</span><span class="text-white font-medium">0.88%</span></div>
+    </div>
+  </div>
+
+  <!-- Total row -->
+  <div class="grid items-center px-6 py-4 border-t text-xs font-bold" style="grid-template-columns: 2fr 0.7fr 0.7fr 0.7fr 0.7fr 0.7fr 0.7fr; border-color: rgba(0,185,85,0.2); background: rgba(0,185,85,0.04)">
+    <div class="text-gray-400 font-bold">TOTAL</div>
+    <div class="text-right text-white">$404.47</div>
+    <div class="text-right" style="color:#00B955">1,902</div>
+    <div class="text-right" style="color:#00B955">$0.213</div>
+    <div class="text-right text-white">1.99M</div>
+    <div class="text-right text-white">$0.202</div>
+    <div class="text-right text-gray-500">—</div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════
+     FOLLOWER EFFICIENCY CHART
+═══════════════════════════════════ -->
+<div class="flex items-center gap-3 mb-6">
+  <div class="w-1 h-5 rounded-full" style="background:#00B955"></div>
+  <h2 class="text-sm font-bold tracking-widest text-gray-400 uppercase">涨粉效率排行（Cost per Follower）</h2>
+</div>
+
+<div class="glass p-6 mb-12">
+  <div class="space-y-5">
+
+    <div class="flex items-center gap-4">
+      <div class="w-5 text-xs text-gray-600 font-bold">#1</div>
+      <div class="w-36 text-xs text-white font-medium truncate">Extra income ⭐</div>
+      <div class="flex-1 progress-track h-3 rounded-lg">
+        <div class="progress-fill rounded-lg" style="width:52%; background: linear-gradient(90deg,#00e067,#00B955)"></div>
+      </div>
+      <div class="w-16 text-right text-xs font-bold" style="color:#00B955">$0.196</div>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <div class="w-5 text-xs text-gray-600 font-bold">#2</div>
+      <div class="w-36 text-xs text-white font-medium truncate">Timing Changes</div>
+      <div class="flex-1 progress-track h-3 rounded-lg">
+        <div class="progress-fill rounded-lg" style="width:54%"></div>
+      </div>
+      <div class="w-16 text-right text-xs font-bold" style="color:#00B955">$0.201</div>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <div class="w-5 text-xs text-gray-600 font-bold">#3</div>
+      <div class="w-36 text-xs text-white font-medium truncate">Quick Profits</div>
+      <div class="flex-1 progress-track h-3 rounded-lg">
+        <div class="progress-fill rounded-lg" style="width:54%; background: linear-gradient(90deg,#00B955,#009944)"></div>
+      </div>
+      <div class="w-16 text-right text-xs font-bold" style="color:#00B955">$0.203</div>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <div class="w-5 text-xs text-gray-600 font-bold">#4</div>
+      <div class="w-36 text-xs text-gray-300 font-medium truncate">Chart fail'you?</div>
+      <div class="flex-1 progress-track h-3 rounded-lg">
+        <div class="progress-fill rounded-lg" style="width:61%; background: linear-gradient(90deg,#6B7280,#4B5563)"></div>
+      </div>
+      <div class="w-16 text-right text-xs font-bold text-gray-300">$0.227</div>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <div class="w-5 text-xs text-gray-600 font-bold">#5</div>
+      <div class="w-36 text-xs text-gray-400 font-medium truncate">Not all risk</div>
+      <div class="flex-1 progress-track h-3 rounded-lg">
+        <div class="progress-fill rounded-lg" style="width:100%; background: linear-gradient(90deg,#ef4444,#b91c1c)"></div>
+      </div>
+      <div class="w-16 text-right text-xs font-bold text-red-400">$0.374</div>
+    </div>
+
+  </div>
+  <div class="mt-4 text-xs text-gray-600 text-right">← 越低越好 · Cost per Follower</div>
+</div>
+
+<!-- ═══════════════════════════════════
+     STRATEGY RECOMMENDATIONS
+═══════════════════════════════════ -->
+<div class="flex items-center gap-3 mb-6">
+  <div class="w-1 h-5 rounded-full" style="background:#00B955"></div>
+  <h2 class="text-sm font-bold tracking-widest text-gray-400 uppercase">优化建议 · 下一步行动计划</h2>
+</div>
+
+<div class="grid md:grid-cols-3 gap-4 mb-12">
+
+  <!-- Strategy 1 -->
+  <div class="strategy-card p-6 glow-border">
+    <div class="flex items-center gap-3 mb-4">
+      <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl flex-shrink-0" style="background: rgba(0,185,85,0.12);">🎬</div>
+      <div>
+        <div class="text-xs text-gray-500 font-semibold tracking-wide">策略 01</div>
+        <div class="text-white font-bold text-sm">重仓 Reel 形式</div>
+      </div>
+    </div>
+    <p class="text-gray-400 text-xs leading-relaxed mb-4">以涨粉和主页留存为 KPI 的 Campaign 中，应将 90% 以上的预算向 Reel 倾斜，Reel 的涨粉成本（$0.206）比 Post 低出整整 45%。</p>
+    <div class="flex items-center gap-2 p-3 rounded-xl" style="background: rgba(0,185,85,0.08); border: 1px solid rgba(0,185,85,0.15)">
+      <svg class="w-4 h-4 flex-shrink-0" style="color:#00B955" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+      <span class="text-xs" style="color:#00B955">Reel 预算占比 → ≥90%</span>
+    </div>
+  </div>
+
+  <!-- Strategy 2 -->
+  <div class="strategy-card p-6 glow-border">
+    <div class="flex items-center gap-3 mb-4">
+      <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl flex-shrink-0" style="background: rgba(0,185,85,0.12);">📌</div>
+      <div>
+        <div class="text-xs text-gray-500 font-semibold tracking-wide">策略 02</div>
+        <div class="text-white font-bold text-sm">优化 Post 转化路径</div>
+      </div>
+    </div>
+    <p class="text-gray-400 text-xs leading-relaxed mb-4">若必须投放静态 Post，需在图片尾页或文案首行加入明确的 "Follow us for more" 钩子，降低高达 $0.374 的高昂涨粉成本。</p>
+    <div class="flex items-center gap-2 p-3 rounded-xl" style="background: rgba(0,185,85,0.08); border: 1px solid rgba(0,185,85,0.15)">
+      <svg class="w-4 h-4 flex-shrink-0" style="color:#00B955" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+      <span class="text-xs" style="color:#00B955">加入明确关注钩子文案</span>
+    </div>
+  </div>
+
+  <!-- Strategy 3 -->
+  <div class="strategy-card p-6 glow-border">
+    <div class="flex items-center gap-3 mb-4">
+      <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl flex-shrink-0" style="background: rgba(0,185,85,0.12);">⚡</div>
+      <div>
+        <div class="text-xs text-gray-500 font-semibold tracking-wide">策略 03</div>
+        <div class="text-white font-bold text-sm">复制高转化素材</div>
+      </div>
+    </div>
+    <p class="text-gray-400 text-xs leading-relaxed mb-4">Extra income（$0.196）和 Quick Profits 表现优异，应分析其前 3 秒 Hook（黄金三秒吸引点），批量化微调复制。</p>
+    <div class="flex items-center gap-2 p-3 rounded-xl" style="background: rgba(0,185,85,0.08); border: 1px solid rgba(0,185,85,0.15)">
+      <svg class="w-4 h-4 flex-shrink-0" style="color:#00B955" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+      <span class="text-xs" style="color:#00B955">分析黄金前 3 秒 · 批量复制</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════
+     FOOTER
+═══════════════════════════════════ -->
+<div class="border-t border-white/5 pt-8 pb-12 flex flex-col md:flex-row items-center justify-between gap-4">
+  <div class="flex items-center gap-3">
+    <div class="w-8 h-8 rounded-lg flex items-center justify-center font-black text-xs" style="background:#00B955; color:#0B1118">ZM</div>
+    <div>
+      <div class="text-white text-sm font-bold">ZERO Markets</div>
+      <div class="text-gray-600 text-xs">Social Media Performance Review</div>
+    </div>
+  </div>
+  <div class="text-xs text-gray-600 text-center">
+    报告周期：Jul 10 – Jul 16, 2026 &nbsp;·&nbsp; 数据来源：Meta Ads Manager
+  </div>
+  <div class="text-xs text-gray-600">Generated by ZERO Analytics</div>
+</div>
+
+</div><!-- end max-w-5xl -->
+
+<script>
+function toggleDetail(id) {
+  const el = document.getElementById(id);
+  if (el.classList.contains('hidden')) {
+    el.classList.remove('hidden');
+    el.style.opacity = '0';
+    requestAnimationFrame(() => {
+      el.style.transition = 'opacity 0.3s';
+      el.style.opacity = '1';
+    });
+  } else {
+    el.style.opacity = '0';
+    setTimeout(() => el.classList.add('hidden'), 280);
+  }
+}
+
+// Animate progress bars on load
+window.addEventListener('load', () => {
+  const fills = document.querySelectorAll('.progress-fill');
+  fills.forEach(f => {
+    const target = f.style.width;
+    f.style.width = '0';
+    requestAnimationFrame(() => {
+      setTimeout(() => { f.style.width = target; }, 100);
+    });
+  });
+});
+</script>
+
+</body>
+</html>
